@@ -1,6 +1,6 @@
-# hugo-theme-hyde-club
+# hugo-theme-clubhouse
 
-A Hugo theme for small clubs and community organizations, extending [spf13/hyde](https://github.com/spf13/hyde).
+A Hugo theme for small clubs and community organizations.
 
 ## Features
 
@@ -24,7 +24,7 @@ Override these in your site's `layouts/partials/` to extend without modifying th
 | Param | Description |
 |---|---|
 | `logo` | Path to logo image shown in sidebar |
-| `themeColor` | Hyde theme color class (e.g. `theme-base-0f`) |
+| `themeColor` | Theme color class (e.g. `theme-base-0f`) |
 | `description` | Site description shown in meta and sidebar |
 | `copyright` | Copyright text (defaults to current year) |
 | `pageBgColor` | Global page background color (defaults to white) |
@@ -104,11 +104,11 @@ In your site's `hugo.yaml`:
 ```yaml
 module:
   imports:
-    - path: github.com/orangeru-work/hugo-theme-hyde-club
+    - path: github.com/orangeru-work/hugo-theme-clubhouse
 ```
 
 In your site's `go.mod`:
 
 ```
-require github.com/orangeru-work/hugo-theme-hyde-club v0.1.0
+require github.com/orangeru-work/hugo-theme-clubhouse v0.1.0
 ```
