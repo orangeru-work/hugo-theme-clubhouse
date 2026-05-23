@@ -42,30 +42,13 @@
     {{ printf `<link href="%s" rel="%s" type="%s" title="%s" />` .Permalink .Rel .MediaType.Type $.Site.Title | safeHTML }}
   {{ end -}}
 
-  {{ if .Params.event }}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Event",
-      "name": "{{ .Title }}",
-      "startDate": "{{ .Params.startDate }}",
-      "endDate": "{{ .Params.endDate }}",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "location": {
-        "@type": "Place",
-        "name": "{{ .Params.location }}"
-      },
-      "image": ["{{ printf "%s%s" .Permalink "event.png" }}"],
-      "description": "{{ .Description }}",
-      "organizer": {
-        "@type": "Organization",
-        "name": "{{ .Site.Title }}",
-        "url": "{{ .Site.BaseURL }}"
-      }
-    }
-  </script>
-  {{ end }}
+  {{- if .Params.event }}
+    {{- with try (partial "events/schema.html" .) }}
+      {{- with .Value }}
+  {{ . }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
 
   {{- $themeClass := lower (printf "%v" .Site.Params.themeColor) -}}
   {{- $themeStartColor := "#202020" -}}
