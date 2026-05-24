@@ -7,7 +7,7 @@ A Hugo theme for small clubs and community organizations.
 - Responsive sidebar: full flex layout on desktop, compact dropdown on mobile (480px breakpoint)
 - PWA support (manifest, apple-mobile-web-app meta tags)
 - `private` front matter param to noindex pages
-- Event schema.org structured data (triggered by `event: true` in front matter)
+- Optional event schema via `hugo-orangeru-events` when that module is also imported
 - Hook partials for site-specific extensibility
 
 ## Hook Partials
@@ -18,6 +18,12 @@ Override these in your site's `layouts/partials/` to extend without modifying th
 |---|---|
 | `hook_head_end.html` | Injected at end of `<head>` (e.g. analytics, extra CSS) |
 | `hook_sidebar_icons.html` | Icons/actions in the sidebar (e.g. login button, notification bell) |
+
+## Event schema
+
+This theme no longer owns Event JSON-LD directly.
+
+If your site also imports `github.com/orangeru-work/hugo-orangeru-events`, event pages can render the module-provided `partials/events/schema.html` partial from the theme head. Sites that do not import the events module continue to build normally.
 
 ## Params
 
